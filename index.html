@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Permission Request Demo</title>
+</head>
+<body>
+    <h2>Phone Features Access Test</h2>
+    <p>Kripya niche diye gaye button par click karein:</p>
+    
+    <button onclick="askPermissions()">Permissions Allow Karein</button>
+
+    <script>
+        function askPermissions() {
+            // 1. Camera ki permission maangne ke liye
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(function(stream) {
+                    alert("Camera ki permission mil gayi!");
+                })
+                .catch(function(err) {
+                    alert("Camera permission denied ya error: " + err);
+                });
+
+            // 2. Contacts ki permission maangne ke liye (Supported browsers mein)
+            if ('contacts' in navigator && 'ContactsManager' in window) {
+                console.log("Contacts API supported");
+            }
+        }
+    </script>
+</body>
+</html>
