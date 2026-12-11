@@ -1,34 +1,19 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-    <meta charset="UTF-8">
-    <title>Camera Permission & View Test</title>
-</head>
-<body>
-    <h2>Camera Access & Live Preview</h2>
-    <p>Niche diye gaye button par click karein:</p>
-    
-    <button onclick="startCamera()">Camera Chalu Karein</button>
-    
-    <br><br>
-    <!-- Yahan live video dikhegi -->
-    <video id="webcam" autoplay playsinline width="300" height="225" style="border: 1px solid black;"></video>
-
-    <script>
-        function startCamera() {
-            // Browser se camera ki permission aur stream mangna
-            navigator.mediaDevices.getUserMedia({ video: true })
-                .then(function(stream) {
-                    alert("Camera ki permission mil gayi!");
-                    
-                    // Video element me stream ko jodna taaki live video dikhe
-                    var videoElement = document.getElementById('webcam');
-                    videoElement.srcObject = stream;
-                })
-                .catch(function(err) {
-                    alert("Camera permission denied ya error: " + err);
-                });
-        }
-    </script>
-</body>
-</html>
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HelpApp-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
